@@ -879,6 +879,15 @@ def build_machine_files():
     # public catalogue - status flags kept so consumers know what is confirmed
     (OUT / "products.json").write_text(json.dumps({
         "publisher": CO["legal_name"], "generated": TODAY, "url": SITE_URL + "/products.json",
+        "company": {
+            "name": CO["legal_name"], "telephone": CO["telephone"],
+            "email": CO["email"]["value"] if CO["email"]["status"] == "stated" else None,
+            "address": ", ".join([CO["address"]["street"], CO["address"]["locality"], CO["address"]["region"], CO["address"]["postal_code"], "India"]),
+            "website": SITE_URL + "/", "same_as": CO.get("same_as", []),
+            "business_model": CO["business_model"]["value"] if CO["business_model"]["status"] == "stated" else None,
+            "enquiries": SITE_URL + "/contact.html",
+            "report_side_effect": SITE_URL + "/contact.html?type=adverse_event",
+        },
         "status_legend": data["status_legend"],
         "products": [{**{k: v for k, v in p.items() if k != "source_url"}, **asset_fields(p), "url": f"{SITE_URL}/products/{p['slug']}.html"} for p in PRODUCTS],
     }, indent=2, ensure_ascii=False))

@@ -13,6 +13,9 @@ Every page has an *Ask Baylor* button. The assistant runs in the visitor's brows
 - It refuses dosing, pregnancy, interaction and "should I take" questions, and refers people to a doctor or pharmacist.
 - To change how it answers, edit `assistant.js` in the repo root, then rebuild.
 
+## MCP server for AI assistants
+`mcp_server/` lets Claude and other MCP clients look up Baylor's catalogue: search, product details, brands by molecule, therapy areas and company information. It returns confirmed facts only by default. Setup is in [mcp_server/README.md](mcp_server/README.md).
+
 ## Change the content
 1. Edit `data/products.json`. Each field has a `status`:
    - `stated`: printed on the current baylorpharma.com page
