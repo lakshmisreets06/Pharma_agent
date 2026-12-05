@@ -1,0 +1,740 @@
+{
+  "company": {
+    "legal_name": "Baylor Pharmaceutical Pvt Ltd",
+    "short_name": "Baylor",
+    "tagline": "Medical Solutions for Better Living",
+    "url": "https://baylorpharma.com/",
+    "address": {
+      "street": "Block No.2, Choudhary Apartment, Sector 29C, Gothivali, Rabale",
+      "locality": "Navi Mumbai",
+      "region": "Maharashtra",
+      "postal_code": "400701",
+      "country": "IN"
+    },
+    "telephone": "+91-9967452077",
+    "email": {
+      "value": "info@baylorpharma.com",
+      "status": "stated",
+      "note": "Shown on the live site, but hidden from crawlers by Cloudflare email protection."
+    },
+    "certifications": {
+      "value": [],
+      "status": "missing",
+      "note": "Baylor's own licence and GMP details are not published. The packs show the manufacturers' licence numbers (31/UA/2013 is legible; a second one on the Cefbay strip is not), not Baylor's."
+    },
+    "therapy_areas": [
+      "Cardiology",
+      "Neurology",
+      "Diabetology",
+      "Gynecology",
+      "Infertility",
+      "Anti-infectives"
+    ],
+    "same_as": [
+      "https://www.facebook.com/baylorpharma",
+      "https://twitter.com/baylorpharma",
+      "https://www.linkedin.com/company/baylorpharma",
+      "https://www.instagram.com/baylorpharma/"
+    ],
+    "business_model": {
+      "value": "Marketing company. Products are contract-manufactured by Akums group companies and marketed by Baylor.",
+      "status": "stated",
+      "note": "From the 'Manufactured by / Marketed by' lines on the packs."
+    }
+  },
+  "status_legend": {
+    "stated": "Printed on the product's current page on baylorpharma.com, in the page text or on its pack photos",
+    "to_confirm": "Hinted at on the current page (image filename, comparison text, context) but not stated - Baylor must confirm",
+    "missing": "Not available anywhere on the current site",
+    "variants": "Each product lists its strengths as variants; a variant's status says whether that strength is on Baylor's current site."
+  },
+  "products": [
+    {
+      "slug": "bayros-gold",
+      "brand": "Bayros Gold",
+      "therapy_area": {
+        "value": "Cardiology",
+        "status": "to_confirm"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Rosuvastatin",
+            "strength": "10 mg"
+          },
+          {
+            "molecule": "Aspirin (gastro-resistant)",
+            "strength": "75 mg"
+          },
+          {
+            "molecule": "Clopidogrel",
+            "strength": "75 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "Printed on the pack photo on the product's live page."
+      },
+      "dosage_form": {
+        "value": "Hard gelatin capsule",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 capsules",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Positioned for ACS, stroke and post-PCI patients alongside dual antiplatelet therapy",
+        "status": "to_confirm"
+      },
+      "manufacturer": {
+        "value": {
+          "name": "Pure & Cure Healthcare Pvt Ltd",
+          "parent": "Akums Drugs & Pharmaceuticals Ltd",
+          "address": "Plot No. 26A, 27-30, Sector-8A, IIE, SIDCUL, Ranipur, Haridwar 249403, Uttarakhand",
+          "licence": "31/UA/2013"
+        },
+        "status": "to_confirm",
+        "note": "The strip appears to name Pure & Cure Healthcare, Haridwar, with Mfg. Lic. 31/UA/2013, but the print is small and partly blurred. Baylor should confirm."
+      },
+      "legal_status": {
+        "value": "Schedule H, prescription only",
+        "status": "stated"
+      },
+      "source_url": "https://baylorpharma.com/bayros-gold/",
+      "variants": [
+        {
+          "id": "10",
+          "label": "Bayros Gold 10",
+          "composition": [
+            {
+              "molecule": "Rosuvastatin",
+              "strength": "10 mg"
+            },
+            {
+              "molecule": "Aspirin (gastro-resistant)",
+              "strength": "75 mg"
+            },
+            {
+              "molecule": "Clopidogrel",
+              "strength": "75 mg"
+            }
+          ],
+          "pack": "10 x 10 capsules",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/bayros-gold/"
+        },
+        {
+          "id": "20",
+          "label": "Bayros Gold 20",
+          "composition": [],
+          "pack": null,
+          "status": "to_confirm",
+          "source": "Listed on 1mg (1mg.com/marketer/baylor-pharmaceutical-pvt-ltd-83510); not on baylorpharma.com",
+          "note": "Composition not published anywhere we checked."
+        }
+      ]
+    },
+    {
+      "slug": "bayros",
+      "brand": "Bayros",
+      "therapy_area": {
+        "value": "Cardiology",
+        "status": "to_confirm"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Rosuvastatin",
+            "strength": "5 mg / 10 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "Two strengths, Bayros 5 and Bayros 10. Printed on the pack photo on the product's live page."
+      },
+      "dosage_form": {
+        "value": "Uncoated tablet",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 tablets",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Prevention of cardiovascular events",
+        "status": "stated"
+      },
+      "manufacturer": {
+        "value": {
+          "name": "Pure & Cure Healthcare Pvt Ltd",
+          "parent": "Akums Drugs & Pharmaceuticals Ltd",
+          "address": "NH-37, Bortezpur, Kukurmara, Kamrup, Assam 781134",
+          "licence": null
+        },
+        "status": "stated"
+      },
+      "legal_status": {
+        "value": "Prescription only",
+        "status": "stated"
+      },
+      "source_url": "https://baylorpharma.com/bayros/",
+      "variants": [
+        {
+          "id": "5",
+          "label": "Bayros 5",
+          "composition": [
+            {
+              "molecule": "Rosuvastatin",
+              "strength": "5 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "colour": "Sunset Yellow FCF",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/bayros/"
+        },
+        {
+          "id": "10",
+          "label": "Bayros 10",
+          "composition": [
+            {
+              "molecule": "Rosuvastatin",
+              "strength": "10 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "colour": "Ponceau 4R",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/bayros/"
+        }
+      ]
+    },
+    {
+      "slug": "baystat-cv",
+      "brand": "Baystat CV",
+      "therapy_area": {
+        "value": "Cardiology / Neurology (stroke)",
+        "status": "to_confirm"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Atorvastatin",
+            "strength": "10 mg"
+          },
+          {
+            "molecule": "Clopidogrel",
+            "strength": "75 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "Both as pellets. Printed on the pack photo on the product's live page."
+      },
+      "dosage_form": {
+        "value": "Hard gelatin capsule",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 capsules",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Positioned for stroke and ACS",
+        "status": "to_confirm"
+      },
+      "manufacturer": {
+        "value": {
+          "name": "Pure & Cure Healthcare Pvt Ltd",
+          "parent": "Akums Drugs & Pharmaceuticals Ltd",
+          "address": "Plot No. 26A, 27-30, Sector-8A, IIE, SIDCUL, Ranipur, Haridwar 249403, Uttarakhand",
+          "licence": "31/UA/2013"
+        },
+        "status": "stated"
+      },
+      "legal_status": {
+        "value": "Schedule H, prescription only",
+        "status": "stated"
+      },
+      "source_url": "https://baylorpharma.com/baystat-cv/",
+      "variants": [
+        {
+          "id": "10-75",
+          "label": "Baystat CV",
+          "composition": [
+            {
+              "molecule": "Atorvastatin",
+              "strength": "10 mg"
+            },
+            {
+              "molecule": "Clopidogrel",
+              "strength": "75 mg"
+            }
+          ],
+          "pack": "10 x 10 capsules",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/baystat-cv/"
+        },
+        {
+          "id": "75-20-75",
+          "label": "Baystat CV 75/20/75",
+          "composition": [],
+          "pack": null,
+          "status": "to_confirm",
+          "source": "Listed on 1mg (1mg.com/marketer/baylor-pharmaceutical-pvt-ltd-83510); not on baylorpharma.com",
+          "note": "1mg lists 'Baystat CV 75mg/20mg/75mg Capsule'; which molecules these strengths belong to is not published."
+        }
+      ]
+    },
+    {
+      "slug": "cilnilor",
+      "brand": "Cilnilor",
+      "therapy_area": {
+        "value": "Cardiology",
+        "status": "to_confirm"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Cilnidipine",
+            "strength": "5 mg / 10 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "Two strengths, Cilnilor 5 and Cilnilor 10. Printed on the pack photo on the product's live page."
+      },
+      "dosage_form": {
+        "value": "Film-coated tablet",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 tablets",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Hypertension, including diabetic hypertensives",
+        "status": "to_confirm"
+      },
+      "manufacturer": {
+        "value": {
+          "name": "Pure & Cure Healthcare Pvt Ltd",
+          "parent": "Akums Drugs & Pharmaceuticals Ltd",
+          "address": "NH-37, Bortezpur, Kukurmara, Kamrup, Assam 781134",
+          "licence": null
+        },
+        "status": "stated",
+        "note": "From the Cilnilor 5 pack."
+      },
+      "legal_status": {
+        "value": "Prescription only",
+        "status": "stated"
+      },
+      "source_url": "https://baylorpharma.com/cilnilor/",
+      "variants": [
+        {
+          "id": "5",
+          "label": "Cilnilor 5",
+          "composition": [
+            {
+              "molecule": "Cilnidipine",
+              "strength": "5 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "colour": "Titanium Dioxide",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/cilnilor/"
+        },
+        {
+          "id": "10",
+          "label": "Cilnilor 10",
+          "composition": [
+            {
+              "molecule": "Cilnidipine",
+              "strength": "10 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/cilnilor/"
+        },
+        {
+          "id": "20",
+          "label": "Cilnilor 20",
+          "composition": [
+            {
+              "molecule": "Cilnidipine",
+              "strength": "20 mg"
+            }
+          ],
+          "pack": null,
+          "status": "to_confirm",
+          "source": "Listed on 1mg (1mg.com/marketer/baylor-pharmaceutical-pvt-ltd-83510); not on baylorpharma.com"
+        }
+      ]
+    },
+    {
+      "slug": "cilnilor-t",
+      "brand": "Cilnilor T",
+      "therapy_area": {
+        "value": "Cardiology",
+        "status": "to_confirm"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Cilnidipine",
+            "strength": "10 mg"
+          },
+          {
+            "molecule": "Telmisartan",
+            "strength": "40 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "Printed on the pack photo on the product's live page."
+      },
+      "dosage_form": {
+        "value": "Film-coated tablet",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 tablets",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Uncontrolled hypertension",
+        "status": "stated"
+      },
+      "manufacturer": {
+        "value": null,
+        "status": "missing",
+        "note": "Not legible on the pack photos."
+      },
+      "legal_status": {
+        "value": "Schedule H, prescription only",
+        "status": "stated"
+      },
+      "source_url": "https://baylorpharma.com/cilnilor-t/",
+      "variants": [
+        {
+          "id": "1",
+          "label": "Cilnilor T",
+          "composition": [
+            {
+              "molecule": "Cilnidipine",
+              "strength": "10 mg"
+            },
+            {
+              "molecule": "Telmisartan",
+              "strength": "40 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/cilnilor-t/"
+        }
+      ]
+    },
+    {
+      "slug": "telmibay",
+      "brand": "Telmibay",
+      "therapy_area": {
+        "value": "Cardiology",
+        "status": "to_confirm"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Telmisartan",
+            "strength": "40 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "Printed on the pack photo on the product's live page."
+      },
+      "dosage_form": {
+        "value": "Uncoated tablet",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 tablets",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Mild to moderate hypertension",
+        "status": "stated"
+      },
+      "manufacturer": {
+        "value": null,
+        "status": "missing",
+        "note": "Not shown on the pack photos."
+      },
+      "legal_status": {
+        "value": "Schedule H, prescription only",
+        "status": "stated"
+      },
+      "source_url": "https://baylorpharma.com/telmibay/",
+      "variants": [
+        {
+          "id": "1",
+          "label": "Telmibay",
+          "composition": [
+            {
+              "molecule": "Telmisartan",
+              "strength": "40 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/telmibay/"
+        }
+      ]
+    },
+    {
+      "slug": "vildalor-m",
+      "brand": "Vildalor-M",
+      "therapy_area": {
+        "value": "Diabetology",
+        "status": "to_confirm"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Vildagliptin",
+            "strength": "50 mg"
+          },
+          {
+            "molecule": "Metformin HCl",
+            "strength": "500 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "The pack prints 50 mg + 500 mg. The live page text says 'Vildagliptin 5mg', which is a typo to fix."
+      },
+      "dosage_form": {
+        "value": "Film-coated tablet",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 tablets",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Type 2 diabetes (glycaemic control)",
+        "status": "to_confirm"
+      },
+      "manufacturer": {
+        "value": {
+          "name": "Pure & Cure Healthcare Pvt Ltd",
+          "parent": "Akums Drugs & Pharmaceuticals Ltd",
+          "address": "Plot No. 26A, 27-30, Sector-8A, IIE, SIDCUL, Ranipur, Haridwar 249403, Uttarakhand",
+          "licence": "31/UA/2013"
+        },
+        "status": "stated"
+      },
+      "legal_status": {
+        "value": "Schedule G, prescription only",
+        "status": "stated",
+        "note": "The carton carries the Schedule G warning and the 'not to be sold by retail without prescription' caution."
+      },
+      "source_url": "https://baylorpharma.com/vildalor-m/",
+      "variants": [
+        {
+          "id": "1",
+          "label": "Vildalor-M",
+          "composition": [
+            {
+              "molecule": "Vildagliptin",
+              "strength": "50 mg"
+            },
+            {
+              "molecule": "Metformin HCl",
+              "strength": "500 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/vildalor-m/"
+        }
+      ]
+    },
+    {
+      "slug": "vildalor-50",
+      "brand": "Vildalor 50",
+      "therapy_area": {
+        "value": "Diabetology",
+        "status": "stated"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Vildagliptin",
+            "strength": "50 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "Printed on the pack photo on the product's live page."
+      },
+      "dosage_form": {
+        "value": "Uncoated tablet",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 tablets",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Type 2 diabetes, as add-on therapy",
+        "status": "stated"
+      },
+      "manufacturer": {
+        "value": {
+          "name": "Pure & Cure Healthcare Pvt Ltd",
+          "parent": "Akums Drugs & Pharmaceuticals Ltd",
+          "address": "Plot No. 26A, 27-30, Sector-8A, IIE, SIDCUL, Ranipur, Haridwar 249403, Uttarakhand",
+          "licence": "31/UA/2013"
+        },
+        "status": "to_confirm",
+        "note": "The carton clearly shows Mfg. Lic. No. 31/UA/2013, the same licence printed beside Pure & Cure Healthcare, Haridwar on the Baystat CV and Vildalor-M packs. The maker's name itself is not legible on the Vildalor 50 photos."
+      },
+      "legal_status": {
+        "value": "Prescription only",
+        "status": "stated"
+      },
+      "source_url": "https://baylorpharma.com/vildalor-50/",
+      "variants": [
+        {
+          "id": "1",
+          "label": "Vildalor 50",
+          "composition": [
+            {
+              "molecule": "Vildagliptin",
+              "strength": "50 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/vildalor-50/"
+        }
+      ]
+    },
+    {
+      "slug": "cefbay",
+      "brand": "Cefbay",
+      "therapy_area": {
+        "value": "Anti-infectives",
+        "status": "to_confirm"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Cefuroxime Axetil",
+            "strength": "500 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "Equivalent to 500 mg anhydrous cefuroxime. Printed on the pack photo on the product's live page."
+      },
+      "dosage_form": {
+        "value": "Film-coated tablet",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 tablets",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Surgical site and skin/soft-tissue infections",
+        "status": "stated"
+      },
+      "manufacturer": {
+        "value": {
+          "name": "Malik Lifesciences Pvt Ltd",
+          "parent": "Akums Drugs & Pharmaceuticals Ltd",
+          "address": "Plot No. 16, Vardhman Industrial Estate, Village Bahadarpur Saini, NH-58, Haridwar 247667, Uttarakhand",
+          "licence": null
+        },
+        "status": "stated",
+        "note": "Name and address are printed on the carton photo. The strip photo also shows a manufacturing licence number (it looks like 48/UA/SC/P-2013), but it is too blurry to read reliably, so it is left out until Baylor confirms it."
+      },
+      "legal_status": {
+        "value": "Schedule H, prescription only",
+        "status": "stated"
+      },
+      "source_url": "https://baylorpharma.com/cefbay/",
+      "variants": [
+        {
+          "id": "1",
+          "label": "Cefbay",
+          "composition": [
+            {
+              "molecule": "Cefuroxime Axetil",
+              "strength": "500 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/cefbay/"
+        }
+      ]
+    },
+    {
+      "slug": "baygest-sr",
+      "brand": "Baygest-SR",
+      "therapy_area": {
+        "value": "Gynecology",
+        "status": "to_confirm"
+      },
+      "composition": {
+        "value": [
+          {
+            "molecule": "Natural Micronized Progesterone",
+            "strength": "200 mg"
+          }
+        ],
+        "status": "stated",
+        "note": "Printed on the pack photo on the product's live page."
+      },
+      "dosage_form": {
+        "value": "Film-coated sustained-release tablet",
+        "status": "stated"
+      },
+      "pack_size": {
+        "value": "10 x 10 tablets",
+        "status": "stated"
+      },
+      "indication": {
+        "value": "Preterm labour and bad obstetric history",
+        "status": "stated"
+      },
+      "manufacturer": {
+        "value": {
+          "name": "Akums Drugs & Pharmaceuticals Ltd",
+          "parent": null,
+          "address": "47 & 48, Sector-6A, IIE, SIDCUL, Haridwar 249403, Uttarakhand",
+          "licence": null
+        },
+        "status": "stated"
+      },
+      "legal_status": {
+        "value": "Schedule H, prescription only",
+        "status": "stated"
+      },
+      "source_url": "https://baylorpharma.com/baygest-sr/",
+      "variants": [
+        {
+          "id": "1",
+          "label": "Baygest-SR",
+          "composition": [
+            {
+              "molecule": "Natural Micronized Progesterone",
+              "strength": "200 mg"
+            }
+          ],
+          "pack": "10 x 10 tablets",
+          "status": "stated",
+          "source": "Pack photo on baylorpharma.com/baygest-sr/"
+        }
+      ]
+    }
+  ]
+}
