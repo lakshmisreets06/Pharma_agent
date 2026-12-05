@@ -36,6 +36,22 @@ def _norm(s: str | None) -> str:
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9.+ ]+", " ", (s or "").lower())).strip()
 
 
+def _ssl_context():
+    """Trust the operating system's certificates where possible (truststore), else certifi's bundle.
+    Python builds installed by uv on macOS do not see the system keychain, so a plain urlopen fails."""
+    import ssl
+    try:
+        import truststore
+        return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    except Exception:
+        pass
+    try:
+        import certifi
+        return ssl.create_default_context(cafile=certifi.where())
+    except Exception:
+        return ssl.create_default_context()
+
+
 def load(force: bool = False) -> dict:
     """Load the catalogue from BAYLOR_CATALOG_FILE, else BAYLOR_CATALOG_URL (default: the live site)."""
     if not force and _cache["data"] and time.time() - _cache["at"] < CACHE_SECONDS:
@@ -46,7 +62,7 @@ def load(force: bool = False) -> dict:
     else:
         url = os.environ.get("BAYLOR_CATALOG_URL", DEFAULT_URL)
         req = urllib.request.Request(url, headers={"User-Agent": "baylor-catalog-mcp"})
-        with urllib.request.urlopen(req, timeout=15) as r:
+        with urllib.request.urlopen(req, timeout=15, context=_ssl_context()) as r:
             data, source = json.loads(r.read().decode("utf-8")), url
     _cache.update(at=time.time(), data=data, source=source)
     return data

@@ -29,7 +29,7 @@ You need Python 3.10 or newer. Pick one of the two options.
   "mcpServers": {
     "baylor-catalog": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/lakshmisreets06/Pharma_agent#subdirectory=mcp_server", "baylor-catalog-mcp"]
+      "args": ["--refresh-package", "baylor-catalog-mcp", "--from", "git+https://github.com/lakshmisreets06/Pharma_agent#subdirectory=mcp_server", "baylor-catalog-mcp"]
     }
   }
 }
@@ -44,6 +44,8 @@ pip install "git+https://github.com/lakshmisreets06/Pharma_agent#subdirectory=mc
 ```json
 { "mcpServers": { "baylor-catalog": { "command": "baylor-catalog-mcp" } } }
 ```
+
+`--refresh-package` makes Claude Desktop pick up the newest version from GitHub each time it starts the server.
 
 Restart Claude Desktop, then ask things like "Which Baylor brand has telmisartan 40 mg?" or "What's in Bayros Gold and who makes it?"
 
