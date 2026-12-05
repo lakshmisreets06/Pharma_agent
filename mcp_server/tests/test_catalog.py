@@ -69,3 +69,13 @@ def test_company_info():
     c = catalog.company()
     assert c["telephone"] and "PvPI" in c["side_effect_reporting"]
     assert any(m["name"].startswith("Malik") for m in c["manufacturers"])
+
+
+def test_unreachable_catalogue_gives_readable_error(monkeypatch):
+    from baylor_mcp import server
+    monkeypatch.delenv("BAYLOR_CATALOG_FILE", raising=False)
+    monkeypatch.setenv("BAYLOR_CATALOG_URL", "https://does-not-exist.invalid/products.json")
+    catalog._cache.update(at=0.0, data=None)
+    out = server.find_by_molecule("telmisartan")
+    assert "error" in out and "hint" in out
+    catalog._cache.update(at=0.0, data=None)
