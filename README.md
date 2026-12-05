@@ -16,6 +16,11 @@ Every page has an *Ask Baylor* button. The assistant runs in the visitor's brows
 ## MCP server for AI assistants
 `mcp_server/` lets Claude and other MCP clients look up Baylor's catalogue: search, product details, brands by molecule, therapy areas and company information. It returns confirmed facts only by default. Setup is in [mcp_server/README.md](mcp_server/README.md).
 
+## Photos
+`assets/photos/` holds 7 free photos from Unsplash (Unsplash License: free for commercial use, no permission needed). Each page that uses one credits the photographer, and the photos are captioned as illustrative, because they don't show Baylor's own premises, staff or products. Photographers and source pages are listed in `PHOTOS` in `build.py`. To replace a photo, save a 1200×675 JPEG (1600×900 for `hero.jpg`) under the same name and update its entry in `PHOTOS`.
+
+Product pages use only Baylor's real pack photos. AI-generated or stock images of medicine packs would misrepresent the products.
+
 ## Change the content
 1. Edit `data/products.json`. Each field has a `status`:
    - `stated`: printed on the current baylorpharma.com page

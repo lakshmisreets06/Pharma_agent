@@ -110,7 +110,49 @@ def product_pi(p):
     return (f"products/pi/{p['slug']}.pdf", max(1, round(f.stat().st_size / 1024))) if f.exists() else None
 
 
+# Free photos from Unsplash (Unsplash License: free to use, no permission needed). Credited on the page.
+# Illustrative only: they are not Baylor's premises, staff or products.
+PHOTOS = {
+    "hero": ("A technician in cleanroom clothing checks a tablet beside a lab cabinet",
+             "Toon Lambrechts", "https://unsplash.com/photos/a-person-in-a-blue-mask-and-gloves-holding-a-tablet-HruSbX2a77M"),
+    "cardiology": ("A doctor measures a patient's blood pressure with a cuff and stethoscope",
+                   "Vitaly Gariev", "https://unsplash.com/photos/doctor-checks-patients-blood-pressure-with-stethoscope-NDOYHZ_98Rw"),
+    "diabetology": ("A person checks their blood glucose with a meter and test strip",
+                    "Sweet Life", "https://unsplash.com/photos/a-person-blood-glucose-testing-using-gluco-meter-SBtNby0IiG0"),
+    "gynecology": ("A pregnant woman holds her belly", "Camylla Battani",
+                   "https://unsplash.com/photos/pregnant-woman-holding-belly-before-wooden-door-son4VHt4Ld0"),
+    "anti-infectives": ("Bacterial colonies growing in a petri dish", "Michael Schiffer",
+                        "https://unsplash.com/photos/scope-image-13UugSL9q7A"),
+    "about": ("Pharmacy shelves stocked with medicine boxes", "Árpád Czapp",
+              "https://unsplash.com/photos/a-room-filled-with-lots-of-shelves-filled-with-boxes-and-boxes-tvP6pCnq9iI"),
+    "quality": ("A pipette drips liquid into a glass vial in a laboratory", "CDC",
+                "https://unsplash.com/photos/pipette-dripping-liquid-into-glass-vial-IFpQtennlj8"),
+}
+
+
+def photo(key):
+    """Site-relative path of a photo, or None if its file is missing."""
+    return f"img/{key}.jpg" if (ASSETS / "photos" / f"{key}.jpg").exists() and key in PHOTOS else None
+
+
+def photo_credit(key):
+    _, who, url = PHOTOS[key]
+    return f'Illustrative photo by <a href="{e(url)}" rel="nofollow noopener">{e(who)}</a> on Unsplash'
+
+
+def figure(key, pre, cls="photo"):
+    if not photo(key):
+        return ""
+    alt = PHOTOS[key][0]
+    return (f'<figure class="{cls}"><img src="{pre}{photo(key)}" alt="{e(alt)}" width="1200" height="675" loading="lazy">'
+            f'<figcaption>{photo_credit(key)}</figcaption></figure>')
+
+
 def copy_assets():
+    for key in PHOTOS:
+        if photo(key):
+            (OUT / "img").mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ASSETS / "photos" / f"{key}.jpg", OUT / photo(key))
     for p in PRODUCTS:
         img, pi = product_image(p), product_pi(p)
         if img:
@@ -277,7 +319,17 @@ nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 nav.main a{color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:8px;font-size:15px}
 nav.main a:hover,nav.main a.on{background:var(--bg);color:var(--brand)}
 nav.main a.cta{background:var(--brand);color:#fff}nav.main a.cta:hover{background:var(--brand2)}
-.hero{background:linear-gradient(135deg,#0b5c6b,#0e3f5c);color:#fff;padding:64px 0 56px}
+.hero{background:linear-gradient(135deg,#0b5c6b,#0e3f5c);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+.hero.has-photo{background:linear-gradient(90deg,rgba(9,52,64,.96) 0%,rgba(11,92,107,.88) 45%,rgba(11,92,107,.35) 75%,rgba(11,92,107,.15) 100%),var(--hero) center right/cover no-repeat;padding:88px 0 72px}
+.hero .credit{position:absolute;right:12px;bottom:8px;font-size:11px;color:rgba(255,255,255,.75)}.hero .credit a{color:#fff}
+@media(max-width:800px){.hero.has-photo{background:linear-gradient(180deg,rgba(9,52,64,.92),rgba(11,92,107,.85)),var(--hero) center/cover no-repeat;padding:56px 0 64px}}
+figure.photo{margin:0 0 20px;border-radius:var(--r);overflow:hidden;background:#dfe5ee}
+figure.photo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+figure.photo figcaption,figure.side figcaption{font-size:12px;color:var(--ink2);padding:6px 10px;background:#fff;border:1px solid var(--line);border-top:0}
+figure.photo figcaption a,figure.side figcaption a{color:var(--ink2)}
+.banner{max-height:340px}.banner img{max-height:300px}
+figure.side{margin:0;border-radius:var(--r);overflow:hidden}figure.side img{display:block;width:100%;height:220px;object-fit:cover}
+a.card.has-img{padding:0;overflow:hidden}a.card.has-img img{display:block;width:100%;height:140px;object-fit:cover}a.card.has-img .in{padding:16px 20px 20px}
 .hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:0 0 14px;max-width:780px;letter-spacing:-.5px}
 .hero p{font-size:18px;color:#cfe6ea;max-width:680px;margin:0 0 26px}
 .btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:15px}
@@ -412,11 +464,13 @@ def page(path, title, desc, body, ld=(), active="", noindex=False, extra_head=""
 # ---------------------------------------------------------------- pages
 def build_home():
     ar = areas()
-    area_cards = "".join(
-        f'<a class="card" href="{{{{pre}}}}{area_url(k)}"><span class="pill">{len(v)} product{"s" if len(v)>1 else ""}</span>'
-        f'<h3 style="margin-top:10px">{e(k)}</h3><div class="muted">{e(", ".join(p["brand"] for p in v))}</div></a>'
-        for k, v in ar.items()
-    )
+    def area_card(k, v):
+        key = slugify(k)
+        img = f'<img src="{{{{pre}}}}{photo(key)}" alt="" loading="lazy" width="600" height="338">' if photo(key) else ""
+        return (f'<a class="card{" has-img" if img else ""}" href="{{{{pre}}}}{area_url(k)}">{img}<div class="in">'
+                f'<span class="pill">{len(v)} product{"s" if len(v)>1 else ""}</span>'
+                f'<h3 style="margin-top:10px">{e(k)}</h3><div class="muted">{e(", ".join(p["brand"] for p in v))}</div></div></a>')
+    area_cards = "".join(area_card(k, v) for k, v in ar.items())
     feat = [p for p in PRODUCTS if p["composition"]["status"] == "stated"]
     feat_cards = "".join(
         f'<a class="card" href="{{{{pre}}}}products/{p["slug"]}.html">'
@@ -427,12 +481,12 @@ def build_home():
     )
     n_conf = len(feat)
     body = f"""
-<div class="hero"><div class="wrap">
+<div class="hero{' has-photo' if photo('hero') else ''}"{f' style="--hero:url({{{{pre}}}}{photo("hero")})" role="img" aria-label="{e(PHOTOS["hero"][0])}"' if photo('hero') else ''}><div class="wrap">
 <h1>Cardiology, diabetology and women’s-health formulations from Navi Mumbai</h1>
-<p>{e(CO['legal_name'])} makes branded generics for Indian prescribers. You can search the full catalogue by brand or by molecule, or send an enquiry straight to the right team.</p>
+<p>{e(CO['legal_name'])} markets branded generics for Indian prescribers. You can search the full catalogue by brand or by molecule, or send an enquiry straight to the right team.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn p" href="{{{{pre}}}}products/index.html">Browse products</a><a class="btn g" href="{{{{pre}}}}contact.html">Distributor &amp; doctor enquiries</a></div>
 <div class="stats"><div><b>{len(PRODUCTS)}</b>brands</div><div><b>{len(ar)}</b>therapy areas</div><div><b>Navi Mumbai</b>headquarters</div></div>
-</div></div>
+</div>{f'<div class="credit">{photo_credit("hero")}</div>' if photo("hero") else ""}</div>
 <section><div class="wrap">
 <h2>Therapy areas</h2><p class="sub">Each area has its own page listing its products and molecules.</p>
 <div class="grid">{area_cards}</div>
@@ -609,6 +663,7 @@ def build_quality():
     sites = "; ".join(e(f"{maker_text(m)}, {m['address']}" + (f", Mfg. Lic. {m['licence']}" if m.get("licence") else "") + f" ({', '.join(m['brands'])})") for m in makers())
     body = """<div class="wrap"><div class="crumbs"><a href="index.html">Home</a> › Quality &amp; safety</div>
 <div class="page-h"><h1>Quality &amp; patient safety</h1><p class="sub">Distributors and hospital buyers, and their AI assistants, check this page first.</p></div>
+""" + figure("quality", "", "photo banner") + """
 <div class="two"><div class="card"><h2 style="font-size:22px">Credentials to publish</h2>
 <p class="muted">Only the manufacturing sites appear on the current site, on the packs. Fill in the rest only where Baylor can document it.</p>
 <ul class="check">
@@ -713,6 +768,7 @@ def build_areas():
         blurb = AREA_BLURB.get(name, f"Baylor formulations in {name.lower()}.")
         body = f"""<div class="wrap"><div class="crumbs"><a href="../index.html">Home</a> › <a href="../products/index.html">Products</a> › {e(name)}</div>
 <div class="page-h"><h1>{e(name)} products</h1><p class="sub">{e(blurb)} {len(prods)} Baylor brand{"s" if len(prods) > 1 else ""} in this area.</p></div>
+{figure(slugify(name), "../", "photo banner")}
 <div style="overflow-x:auto"><table><thead><tr><th>Brand</th><th>Composition</th><th>Indication</th></tr></thead><tbody>{rows}</tbody></table></div>
 <div class="two" style="margin-top:28px">
 <div class="card"><h3>Confirmed molecules in {e(name)}</h3>
@@ -754,7 +810,7 @@ def build_about():
 {fact("Leadership", None, "missing")}
 {fact("Distribution coverage", None, "missing", "States or cities with active distributors.")}
 </table></div>
-<div><div class="card"><h3>Work with us</h3><p class="muted">Distributors, institutions and export buyers can enquire directly.</p>
+<div>{figure("about", "", "side")}<div class="card" style="margin-top:16px"><h3>Work with us</h3><p class="muted">Distributors, institutions and export buyers can enquire directly.</p>
 <a class="btn b" href="contact.html?type=distributor">Become a distributor</a></div>
 <div class="card" style="margin-top:16px"><h3>Careers</h3><p class="muted">Medical representatives and field-sales roles.</p>
 <a href="contact.html?type=careers">Send your CV →</a></div></div></div></div>"""
