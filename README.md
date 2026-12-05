@@ -6,6 +6,13 @@ Every push to `main` rebuilds the site and redeploys it (`.github/workflows/page
 
 Open `site/index.html` in a browser. No server is needed.
 
+## "Ask Baylor" assistant
+Every page has an *Ask Baylor* button. The assistant runs in the visitor's browser with no server and no AI service. It answers questions about brands, molecules, strengths, therapy areas, manufacturers, side-effect reporting and how to get in touch.
+
+- It uses only fields marked `stated`. `build.py` writes them into `site/assistant.js`, so it cannot repeat an unconfirmed fact. Unconfirmed strengths are labelled as such.
+- It refuses dosing, pregnancy, interaction and "should I take" questions, and refers people to a doctor or pharmacist.
+- To change how it answers, edit `assistant.js` in the repo root, then rebuild.
+
 ## Change the content
 1. Edit `data/products.json`. Each field has a `status`:
    - `stated`: printed on the current baylorpharma.com page
